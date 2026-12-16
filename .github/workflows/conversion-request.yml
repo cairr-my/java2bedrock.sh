@@ -78,7 +78,10 @@ jobs:
           sudo apt-get update
       - name: Install dependencies
         run: |
-          sudo apt-get install -y --fix-missing jq moreutils zip imagemagick ghostscript
+          sudo apt-get update
+          sudo apt-get install -y jq moreutils zip imagemagick ghostscript
+          echo "Checking installed dependencies..."
+          command -v jq
           jq --version
           yarn global add spritesheet-js
       - name: Convert Pack
